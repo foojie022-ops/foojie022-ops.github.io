@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FODC Group 8 MMU — Mental Health Awareness Among University Students</title>
+  <style>
+    :root {
+      --primary: #0f4c81;
+      --primary-light: #1e6bb8;
+      --accent: #00a896;
+      --accent-soft: #e6f7f5;
+      --bg: #f7f9fc;
+      --surface: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --shadow: 0 10px 25px rgba(15, 76, 129, 0.08);
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0.9rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+    .brand {
+      font-weight: 800;
+      font-size: 1.1rem;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .brand span {
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.75rem;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+    nav a {
+      text-decoration: none;
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.9rem;
+      margin-left: 1.2rem;
+      transition: color 0.2s;
+    }
+    nav a:hover { color: var(--primary); }
+
+    .hero {
+      background: linear-gradient(135deg, #0f4c81 0%, #16697a 60%, #00a896 100%);
+      color: #fff;
+      padding: 4.5rem 1.5rem;
+      text-align: center;
+    }
+    .hero-inner { max-width: 820px; margin: 0 auto; }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.16);
+      padding: 0.35rem 1rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+      letter-spacing: 0.4px;
+    }
+    .hero h1 {
+      font-size: clamp(1.9rem, 4vw, 2.85rem);
+      line-height: 1.2;
+      margin-bottom: 1rem;
+      font-weight: 800;
+    }
+    .hero p {
+      font-size: 1.08rem;
+      opacity: 0.94;
+      max-width: 680px;
+      margin: 0 auto 1.75rem;
+    }
+    .hero-actions {
+      display: flex;
+      gap: 0.9rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-block;
+      padding: 0.75rem 1.4rem;
+      border-radius: 10px;
+      font-weight: 700;
+      text-decoration: none;
+      font-size: 0.95rem;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-white { background: #fff; color: var(--primary); box-shadow: 0 6px 18px rgba(0,0,0,0.14); }
+    .btn-outline { background: rgba(255,255,255,0.15); color: #fff; border: 1px solid rgba(255,255,255,0.4); }
+
+    main { max-width: 1120px; margin: 0 auto; padding: 3rem 1.5rem; }
+    section { margin-bottom: 4rem; }
+    .section-label {
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 0.35rem;
+    }
+    h2 {
+      font-size: 1.75rem;
+      color: var(--primary);
+      margin-bottom: 0.75rem;
+      font-weight: 800;
+    }
+    .section-intro { color: var(--muted); max-width: 760px; margin-bottom: 1.75rem; }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.35rem;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.5rem;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      box-shadow: var(--shadow);
+    }
+    .card.highlight {
+      border: 2px solid var(--accent);
+      background: linear-gradient(180deg, #ffffff 0%, #f3fbfa 100%);
+    }
+    .pill {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      margin-bottom: 0.65rem;
+    }
+    .pill-chosen { background: var(--accent); color: #fff; }
+    .pill-alt { background: #e2e8f0; color: #475569; }
+    .card h3 { font-size: 1.15rem; margin-bottom: 0.5rem; color: var(--text); }
+    .card p, .card li { font-size: 0.95rem; color: #475569; }
+    .card ul { padding-left: 1.2rem; margin-top: 0.5rem; }
+    .card li { margin-bottom: 0.4rem; }
+
+    /* Interactive Mood Check-In Demo */
+    .demo-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2rem;
+      box-shadow: var(--shadow);
+    }
+    .mood-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 0.75rem;
+      margin: 1rem 0 1.25rem;
+    }
+    .mood-btn {
+      padding: 0.85rem 0.6rem;
+      border: 2px solid var(--border);
+      background: #f8fafc;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      color: var(--text);
+    }
+    .mood-btn:hover, .mood-btn.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--primary);
+    }
+    textarea {
+      width: 100%;
+      min-height: 84px;
+      padding: 0.85rem;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      margin-bottom: 1rem;
+      resize: vertical;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+    .feedback-panel {
+      margin-top: 1.25rem;
+      padding: 1.25rem;
+      border-radius: 12px;
+      background: var(--accent-soft);
+      border-left: 4px solid var(--accent);
+      display: none;
+    }
+    .feedback-panel.visible { display: block; }
+
+    .ref-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1rem;
+    }
+    .ref-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 1.1rem;
+      border-radius: 12px;
+    }
+    .ref-item strong { color: var(--primary); display: block; margin-bottom: 0.25rem; }
+
+    footer {
+      background: #0f172a;
+      color: #cbd5e1;
+      text-align: center;
+      padding: 2.25rem 1.5rem;
+      font-size: 0.9rem;
+    }
+    footer strong { color: #fff; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="nav-wrap">
+    <div class="brand">FODC Group 8 MMU <span>Assignment 1</span></div>
+    <nav>
+      <a href="#rationale">Topic Rationale</a>
+      <a href="#analysis">Problem Analysis</a>
+      <a href="#digital">Digital Divide</a>
+      <a href="#solutions">Solutions &amp; Demo</a>
+      <a href="#team">Team &amp; Sources</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-badge">Multimedia University (MMU) • Fundamentals of Digital Citizenship</div>
+    <h1>Mental Health Awareness &amp; Digital Support Among University Students</h1>
+    <p>A student-centered digital initiative by FODC Group 8 MMU addressing academic burnout, social isolation, and stigma through accessible web tools and campus outreach.</p>
+    <div class="hero-actions">
+      <a href="#solutions" class="btn btn-white">Try Mood Check-In Demo</a>
+      <a href="#analysis" class="btn btn-outline">Explore Research Findings</a>
+    </div>
+  </div>
+</section>
+
+<main>
+  <!-- Section 1: Topic Selection & Rationale -->
+  <section id="rationale">
+    <div class="section-label">01 • Issue Selection</div>
+    <h2>Topic Selection &amp; Rationale</h2>
+    <p class="section-intro">Our group evaluated three pressing societal challenges before selecting university student mental health due to its direct relevance to campus life and strong potential for digital intervention.</p>
+    <div class="grid-3">
+      <div class="card highlight">
+        <span class="pill pill-chosen">Selected Focus</span>
+        <h3>Mental Health Awareness Among University Students</h3>
+        <p>Directly impacts peers across MMU and higher education. Digital tools—such as anonymous mood trackers and resource portals—offer immediate, stigma-free early support.</p>
+      </div>
+      <div class="card">
+        <span class="pill pill-alt">Considered Alternative 1</span>
+        <h3>Digital Literacy for Elderly People</h3>
+        <p>Important for bridging generational technology gaps, though sustained hands-on physical training is harder to scale within a student-led digital campaign.</p>
+      </div>
+      <div class="card">
+        <span class="pill pill-alt">Considered Alternative 2</span>
+        <h3>Online Scam Awareness for Elderly People</h3>
+        <p>Critical for financial protection, yet narrower in daily peer engagement compared to holistic student mental wellness on campus.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 2: Problem Analysis & Student Needs -->
+  <section id="analysis">
+    <div class="section-label">02 • Research &amp; Empathy</div>
+    <h2>Problem Analysis &amp; Student Needs</h2>
+    <p class="section-intro">University life introduces major academic, social, and financial transitions. Left unaddressed, everyday pressures compound into chronic psychological distress.</p>
+
+    <div class="grid-3" style="margin-bottom: 1.5rem;">
+      <div class="card">
+        <h3>1. Heavy Workload &amp; Fear of Failing</h3>
+        <p>Tight assignment deadlines, overlapping exams, and GPA pressure trigger persistent anxiety and sleep deprivation.</p>
+      </div>
+      <div class="card">
+        <h3>2. Procrastination Cycles</h3>
+        <p>Perfectionism and feeling overwhelmed lead students to delay tasks, creating last-minute panic and guilt.</p>
+      </div>
+      <div class="card">
+        <h3>3. Loneliness &amp; Isolation</h3>
+        <p>Adjusting to new social circles—especially for freshmen and international students—often causes emotional disconnection.</p>
+      </div>
+      <div class="card">
+        <h3>4. Academic Burnout</h3>
+        <p>Sustained exhaustion without adequate rest reduces motivation, concentration, and overall academic performance.</p>
+      </div>
+      <div class="card">
+        <h3>5. Independent Living &amp; Financial Stress</h3>
+        <p>Managing living expenses, budgeting, and living away from family for the first time adds daily cognitive strain.</p>
+      </div>
+      <div class="card">
+        <h3>6. Stigma Around Seeking Help</h3>
+        <p>Fear of judgment from peers or family prevents many students from visiting campus counselling services early.</p>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>Primary Target Audience</h3>
+        <ul>
+          <li><strong>Undergraduate Students:</strong> Navigating continuous coursework, exams, and career uncertainty.</li>
+          <li><strong>First-Year Freshmen:</strong> Adapting to independent campus routines and new academic expectations.</li>
+          <li><strong>International Students:</strong> Managing cultural adjustment, homesickness, and distance from family support.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Three Core Student Needs</h3>
+        <ul>
+          <li><strong>Safe, Judgment-Free Expression:</strong> Private spaces to reflect on emotions without fear of social stigma.</li>
+          <li><strong>Actionable Self-Care Guidance:</strong> Quick, practical coping strategies that fit busy student schedules.</li>
+          <li><strong>Clear Pathways to Professional Help:</strong> Easy, transparent access to university counselling and crisis helplines.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3: Digital Inclusion vs. Exclusion -->
+  <section id="digital">
+    <div class="section-label">03 • Digital Citizenship Lens</div>
+    <h2>Digital Inclusion vs. Exclusion</h2>
+    <p class="section-intro">Effective digital mental health solutions must recognize both how technology empowers students and where unequal access creates barriers.</p>
+    <div class="grid-2">
+      <div class="card">
+        <span class="pill pill-chosen">Digital Inclusion Enablers</span>
+        <h3>Expanding Access Through Technology</h3>
+        <ul>
+          <li><strong>Student Internet Subsidies &amp; Campus Wi-Fi:</strong> Affordable data plans and high-speed campus networks allow students to access online wellness platforms anytime.</li>
+          <li><strong>Digital Literacy &amp; Social Media Campaigns:</strong> Familiar campus channels normalize mental health conversations and connect students to verified self-help tools.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <span class="pill pill-alt">Digital Exclusion Risks</span>
+        <h3>Barriers That Leave Students Behind</h3>
+        <ul>
+          <li><strong>Rural &amp; Hostel Connectivity Limits:</strong> Weak mobile reception or shared bandwidth in certain hostels and hometowns can disrupt video counselling or heavy web apps.</li>
+          <li><strong>Privacy Concerns &amp; Stigma:</strong> Shared devices or fear of data leaks may discourage vulnerable students from logging personal feelings online.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 4: Proposed Solutions & Interactive Prototype -->
+  <section id="solutions">
+    <div class="section-label">04 • Proposed Intervention</div>
+    <h2>Solutions &amp; Interactive Mood Check-In Demo</h2>
+    <p class="section-intro">FODC Group 8 MMU proposes a two-part ecosystem: a lightweight <strong>Mood Check-In Checker</strong> web app paired with a <strong>University Web Portal &amp; Hybrid Outreach</strong> program.</p>
+
+    <div class="demo-box" style="margin-bottom: 1.5rem;">
+      <h3>Interactive Prototype: Mood Check-In Checker</h3>
+      <p style="color: var(--muted); font-size: 0.95rem;">Select how you are feeling today and optionally jot down a private reflection note to receive tailored encouragement and a calming music suggestion.</p>
+
+      <div class="mood-grid" id="moodButtons">
+        <button type="button" class="mood-btn" data-mood="stressed">Stressed</button>
+        <button type="button" class="mood-btn" data-mood="anxious">Anxious</button>
+        <button type="button" class="mood-btn" data-mood="burnedout">Burned Out</button>
+        <button type="button" class="mood-btn" data-mood="lonely">Lonely</button>
+        <button type="button" class="mood-btn" data-mood="calm">Calm &amp; Okay</button>
+      </div>
+
+      <textarea id="reflectionNote" placeholder="Optional private reflection note (stays only in your browser)..."></textarea>
+      <button type="button" class="btn btn-primary" id="submitMood">Check In &amp; Get Support</button>
+
+      <div class="feedback-panel" id="feedbackPanel">
+        <h4 id="feedbackTitle" style="color: var(--primary); margin-bottom: 0.35rem;"></h4>
+        <p id="feedbackMessage" style="margin-bottom: 0.5rem;"></p>
+        <p id="feedbackSong" style="font-weight: 600; color: var(--accent); font-size: 0.92rem;"></p>
+      </div>
+    </div>
+
+    <div class="grid-3">
+      <div class="card">
+        <h3>University Web Portal &amp; Hybrid Outreach</h3>
+        <p>Centralizes verified self-help guides, anonymous peer Q&amp;A, and direct MMU counselling booking links alongside on-campus mental wellness workshops.</p>
+      </div>
+      <div class="card">
+        <h3>Key Advantages</h3>
+        <ul>
+          <li>Lightweight, mobile-friendly, and free to access.</li>
+          <li>Anonymous self-reflection lowers stigma barriers.</li>
+          <li>Combines digital convenience with real human support.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Limitations &amp; Safeguards</h3>
+        <ul>
+          <li>Not a replacement for clinical therapy in severe crises.</li>
+          <li>Includes clear emergency helpline escalation prompts.</li>
+          <li>Offline workshop flyers ensure students without reliable data are included.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 5: Team & Reference Sources -->
+  <section id="team">
+    <div class="section-label">05 • Credits &amp; Evidence</div>
+    <h2>FODC Group 8 MMU &amp; Reference Sources</h2>
+    <p class="section-intro">Prepared for Fundamentals of Digital Citizenship at Multimedia University (MMU).</p>
+
+    <div class="grid-2" style="margin-bottom: 1.5rem;">
+      <div class="card">
+        <h3>Project Team — FODC Group 8 MMU</h3>
+        <ul>
+          <li><strong>Group 8 Member 1</strong> — Topic Selection &amp; Rationale</li>
+          <li><strong>Group 8 Member 2</strong> — Problem Analysis &amp; Student Needs</li>
+          <li><strong>Group 8 Member 3</strong> — Digital Inclusion &amp; Exclusion Research</li>
+          <li><strong>Group 8 Member 4</strong> — Mood Check-In Checker Concept</li>
+          <li><strong>Group 8 Member 5</strong> — University Portal &amp; Hybrid Outreach</li>
+          <li><strong>Group 8 Member 6</strong> — Documentation &amp; Web Presentation</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Cited Organizations &amp; Evidence Base</h3>
+        <div class="ref-list" style="margin-top: 0.65rem;">
+          <div class="ref-item">
+            <strong>World Health Organization (WHO)</strong>
+            <span>Global youth mental health frameworks and preventive well-being guidelines.</span>
+          </div>
+          <div class="ref-item">
+            <strong>The Healthy Minds Study</strong>
+            <span>Annual longitudinal survey data on university student stress, anxiety, and help-seeking.</span>
+          </div>
+          <div class="ref-item">
+            <strong>American College Health Association (ACHA)</strong>
+            <span>National College Health Assessment benchmarks on academic stress and burnout.</span>
+          </div>
+          <div class="ref-item">
+            <strong>National Alliance on Mental Illness (NAMI)</strong>
+            <span>Campus mental health awareness, stigma reduction, and peer support resources.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p><strong>FODC Group 8 MMU</strong> • Multimedia University (MMU) • Assignment 1 Digital Showcase</p>
+  <p style="margin-top: 0.35rem; font-size: 0.82rem; opacity: 0.8;">If you or someone you know is experiencing a mental health crisis, please reach out to MMU Counselling Services or Befrienders KL (03-7627 2929).</p>
+</footer>
+
+<script>
+  const moodData = {
+    stressed: {
+      title: "Take a Slow Breath — One Task at a Time",
+      message: "Academic deadlines feel heavy when viewed all at once. Break your next assignment into one 20-minute step, drink a glass of water, and give yourself permission to pace your work.",
+      song: "Recommended Track: 'Weightless' – Marconi Union (Ambient Focus)"
+    },
+    anxious: {
+      title: "You Are Safe in This Moment",
+      message: "Try the 5-4-3-2-1 grounding technique: name 5 things you can see, 4 you can touch, and 3 you can hear. Remember that exam grades do not define your worth.",
+      song: "Recommended Track: 'River Flows in You' – Yiruma (Calming Piano)"
+    },
+    burnedout: {
+      title: "Rest Is Productive, Too",
+      message: "Burnout signals that you have been pushing hard without recovery. Step away from screens for 30 minutes tonight and prioritize full sleep before tackling tomorrow's goals.",
+      song: "Recommended Track: 'Clair de Lune' – Claude Debussy (Restorative Classical)"
+    },
+    lonely: {
+      title: "You Are Not Alone on Campus",
+      message: "Many students at MMU feel disconnected during busy semesters. Consider messaging one classmate, joining a campus club session, or booking a friendly chat with an MMU peer mentor.",
+      song: "Recommended Track: 'Here Comes the Sun' – The Beatles (Warm & Uplifting)"
+    },
+    calm: {
+      title: "Glad You Are Feeling Grounded Today",
+      message: "Great job checking in with yourself. Keep up your healthy routines—and consider checking in on a friend who might be having a tough week.",
+      song: "Recommended Track: 'Sunflower' – Post Malone & Swae Lee (Feel-Good Acoustic)"
+    }
+  };
+
+  let selectedMood = null;
+  const buttons = document.querySelectorAll(".mood-btn");
+  buttons.forEach(btn => {
+    btn.addEventListener("click", () => {
+      buttons.forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      selectedMood = btn.dataset.mood;
+    });
+  });
+
+  document.getElementById("submitMood").addEventListener("click", () => {
+    const panel = document.getElementById("feedbackPanel");
+    if (!selectedMood) {
+      alert("Please select a mood option first.");
+      return;
+    }
+    const info = moodData[selectedMood];
+    document.getElementById("feedbackTitle").textContent = info.title;
+    document.getElementById("feedbackMessage").textContent = info.message;
+    document.getElementById("feedbackSong").textContent = info.song;
+    panel.classList.add("visible");
+  });
+</script>
+</body>
+</html>
